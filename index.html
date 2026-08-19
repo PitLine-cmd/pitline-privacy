@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confidentialité Pit Line</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #FAFAF9;
+    --surface: #FFFFFF;
+    --border: #E4E4E1;
+    --text: #14171A;
+    --text-muted: #5B6168;
+    --text-faint: #8C9096;
+    --accent: #C40500;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0C0E11;
+      --surface: #15181C;
+      --border: #262B31;
+      --text: #F2F3F4;
+      --text-muted: #9BA1A8;
+      --text-faint: #6B7178;
+      --accent: #FF3B30;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 4.5rem 1.5rem 6rem;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.1rem;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex: none;
+  }
+
+  h1 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.3rem, 6vw, 3.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.9rem;
+    text-wrap: balance;
+    color: var(--text);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    font-size: 0.9rem;
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
+    padding-bottom: 2.4rem;
+    margin-bottom: 2.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meta strong {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .lede {
+    font-size: 1.08rem;
+    color: var(--text-muted);
+    max-width: 58ch;
+    margin: 0 0 3.2rem;
+  }
+
+  section {
+    padding: 2.4rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  section:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-num {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
+    flex: none;
+    width: 1.6rem;
+  }
+
+  h2 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 600;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+    margin: 0;
+    color: var(--text);
+    text-wrap: balance;
+  }
+
+  section > p, section > ul {
+    max-width: 62ch;
+  }
+
+  p {
+    color: var(--text-muted);
+    margin: 0 0 1rem;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  ul {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul:last-child { margin-bottom: 0; }
+
+  li {
+    position: relative;
+    padding-left: 1.3rem;
+    color: var(--text-muted);
+    margin-bottom: 0.55rem;
+  }
+
+  li:last-child { margin-bottom: 0; }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  li strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.3rem 1.5rem;
+    margin-top: 1.1rem;
+  }
+
+  .card p { margin: 0; }
+
+  .card + .card { margin-top: 0.8rem; }
+
+  a {
+    color: var(--text);
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 2px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 2.4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  footer p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-faint);
+  }
+
+  footer a { color: var(--accent); font-weight: 600; }
+
+  @media (max-width: 480px) {
+    .page { padding: 3rem 1.25rem 4.5rem; }
+    .section-head { gap: 0.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="eyebrow">Pit Line</p>
+  <h1>Politique de confidentialité</h1>
+  <div class="meta">
+    <span><strong>Dernière mise à jour&nbsp;:</strong> 19 août 2026</span>
+    <span><strong>Éditeur&nbsp;:</strong> Emilien Arnould</span>
+  </div>
+
+  <p class="lede">
+    Pit Line est une app de suivi de calendrier motorsport (F1, WEC). Cette page explique
+    simplement quelles données elle collecte, pourquoi, et comment les supprimer.
+  </p>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Les données que nous collectons</h2>
+    </div>
+    <p>Pit Line ne demande que le strict nécessaire pour fonctionner :</p>
+    <ul>
+      <li><strong>Ton email</strong>, pour créer ton compte et te reconnecter</li>
+      <li><strong>Les séries que tu suis</strong> (F1, WEC), pour personnaliser ton calendrier</li>
+      <li><strong>Le ou les délais de rappel</strong> choisis dans Réglages (15 min, 1h...)</li>
+    </ul>
+    <p>
+      Aucun nom, aucune localisation réelle de ton téléphone, aucune donnée de paiement
+      n'est demandée ou stockée.
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Pourquoi on les utilise</h2>
+    </div>
+    <ul>
+      <li>Faire fonctionner la connexion à ton compte</li>
+      <li>Afficher le calendrier des séances des séries que tu as choisi de suivre</li>
+      <li>Programmer les rappels avant le début d'une séance suivie</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Les rappels avant séance</h2>
+    </div>
+    <p>
+      Ces notifications sont programmées <strong>directement sur ton téléphone</strong>, pas
+      envoyées depuis un serveur distant — elles fonctionnent même sans connexion au moment
+      où elles se déclenchent, et aucune donnée n'est transmise à un service tiers pour ça.
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Avec qui c'est partagé</h2>
+    </div>
+    <p>Tes données ne sont ni vendues, ni partagées à des fins publicitaires. Elles transitent uniquement par :</p>
+    <div class="card">
+      <p><strong>Supabase</strong> — héberge la base de données et gère la connexion (email, mot de passe). C'est un simple sous-traitant technique, pas un tiers commercial.</p>
+    </div>
+    <div class="card">
+      <p><strong>OpenF1 et Open-Meteo</strong> — fournissent les résultats de courses et la météo des circuits. Pit Line leur envoie uniquement des informations publiques (nom d'un circuit, dates) — jamais ton email ni aucune donnée qui t'identifie.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>Combien de temps elles sont conservées</h2>
+    </div>
+    <p>
+      Tant que ton compte existe. Si tu le supprimes depuis <strong>Réglages → Supprimer mon
+      compte</strong>, tout est effacé immédiatement et définitivement — email, préférences,
+      tout. Cette action est irréversible.
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2>Tes droits</h2>
+    </div>
+    <ul>
+      <li>Voir et modifier tes séries suivies et tes rappels, directement dans l'app</li>
+      <li>Supprimer ton compte et toutes tes données à tout moment, depuis l'app</li>
+      <li>Nous écrire pour toute question sur tes données</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">07</span>
+      <h2>Traceurs et publicité</h2>
+    </div>
+    <p>
+      Pit Line n'intègre aucun cookie de suivi, aucun SDK publicitaire, aucun outil
+      d'analyse comportementale. Rien n'est utilisé pour te profiler.
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">08</span>
+      <h2>Si cette politique change</h2>
+    </div>
+    <p>
+      Si Pit Line évolue d'une façon qui change ce qui est collecté, cette page sera mise à
+      jour — toujours à la même adresse — et la date en haut sera actualisée en conséquence.
+    </p>
+  </section>
+
+  <footer>
+    <p><strong>Une question sur tes données ?</strong></p>
+    <p>Écris à <a href="mailto:arnouldemilien04@gmail.com">arnouldemilien04@gmail.com</a></p>
+  </footer>
+</div>
+</body>
+</html>
